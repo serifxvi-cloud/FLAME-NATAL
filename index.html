@@ -1268,5 +1268,33 @@ let lbIdx=0,lbZ;
  raf=requestAnimationFrame(t=>{measure();render(t)});
 })();
 </script>
+
+<!-- Lightweight performance layer for entry-level phones and computers. -->
+<style id="performance-optimizations">
+html{scroll-behavior:auto} img{content-visibility:auto}
+@media (max-width:760px), (prefers-reduced-motion:reduce){
+#grain,.fx.grade,.fx.vig,.fx.leak,.fx.lbx,.fx.vf,#bokeh,.jfog,.jgold,#snow,#jfx{display:none!important}
+.nav,.badge,.cd,.viewer-shell,.room-shell,.lb,#toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.rv{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.star,.sleigh,.scroll-hint,.frame,.frame .bulbs i,.bulb,.bob,.sway,.santa-wave,.vfly,.smoke,.glow,.flame,.warm,.wsnow,.tw,.deco,.pp{animation:none!important}
+.btn,.ph,.wish,.plan,.gift,.stock{transition:none!important}
+.btn:hover,.ph:hover,.wish:hover,.plan:hover{transform:none!important}
+.viewer-shell,.room-shell,.frame,.ph,.plan{box-shadow:0 8px 22px rgba(0,0,0,.22)!important}
+}
+html.low-power #grain,html.low-power .fx.grade,html.low-power .fx.vig,html.low-power #snow,html.low-power #jfx,html.low-power #bokeh,html.low-power .jfog,html.low-power .jgold{display:none!important}
+html.low-power *,html.low-power *::before,html.low-power *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.low-power .rv{opacity:1!important;transform:none!important}
+html.low-power .viewer-shell,html.low-power .room-shell,html.low-power .frame,html.low-power .ph,html.low-power .plan{box-shadow:0 8px 22px rgba(0,0,0,.22)!important}
+</style>
+<script>
+(function(){
+ var nav=navigator||{};
+ var low=(nav.deviceMemory&&nav.deviceMemory<=4)||(nav.hardwareConcurrency&&nav.hardwareConcurrency<=4)||(nav.connection&&nav.connection.saveData)||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ if(low){document.documentElement.classList.add('low-power');var intro=document.getElementById('intro');if(intro)intro.remove();document.body.classList.remove('intro')}
+ document.querySelectorAll('img').forEach(function(img){img.loading='lazy';img.decoding='async'});
+ var hero=document.querySelector('.frame img');if(hero){hero.loading='eager';hero.fetchPriority='high'}
+})();
+</script>
+
 </body>
 </html>
